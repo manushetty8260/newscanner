@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Scan Report - {{ report.target }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Scan Report</h1>
+      <p><strong>Target:</strong> {{ report.target }}</p>
+      <p><strong>Timestamp:</strong> {{ report.timestamp }}</p>
+      <p><strong>Pages:</strong> {{ report.summary.pages }} — <strong>Forms:</strong> {{ report.summary.forms }} — <strong>Vulnerabilities:</strong> {{ report.summary.vulnerabilities }}</p>
+
+      <h2>Vulnerabilities</h2>
+      <ul>
+        {% for v in report.vulnerabilities %}
+          <li>
+            <strong>{{ v.type }}</strong> — {{ v.severity }} — <em>{{ v.url }}</em>
+            <div>Evidence: <code>{{ v.evidence }}</code></div>
+            {% if v.response_snippet %}
+              <details><summary>Response snippet</summary><pre>{{ v.response_snippet }}</pre></details>
+            {% endif %}
+            {% if v.recommendation %}
+              <div>Recommendation: {{ v.recommendation }}</div>
+            {% endif %}
+          </li>
+        {% else %}
+          <li>No vulnerabilities found.</li>
+        {% endfor %}
+      </ul>
+
+      <p><a href="/">Back</a></p>
+    </div>
+  </body>
+</html>
